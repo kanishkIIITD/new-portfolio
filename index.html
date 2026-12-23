@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Kanishk Singh — Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Kanishk Singh, a Computer Science graduate from IIIT-Delhi building sandboxed execution systems, backend APIs, and full-stack web applications."
+    />
+    <meta name="author" content="Kanishk Singh" />
+    <meta name="theme-color" content="#0A0A0B" id="meta-theme-color" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kanishk Singh — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Sandboxed execution systems, backend APIs, and full-stack web apps built with TypeScript, Node.js, React, Docker, Redis, and MongoDB."
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Kanishk Singh — Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="CS graduate from IIIT-Delhi building sandboxed execution systems, backend APIs, and full-stack web apps."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Critical frame-0 styles: prevents unstyled margin, white border, and background flash on reload -->
+    <style>
+      html,
+      body,
+      #root {
+        margin: 0;
+        padding: 0;
+        border: 0 none transparent;
+        outline: 0;
+        background-color: #0A0A0B;
+        color: #EDEDEF;
+      }
+
+      html:not(.dark),
+      html:not(.dark) body,
+      html:not(.dark) #root {
+        background-color: #FAFAFC;
+        color: #09090B;
+      }
+    </style>
+
+    <!-- Typography: Geist Sans + Inter fallback + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Blocking theme bootstrap to eliminate FOUC -->
+    <script>
+      (function () {
+        try {
+          var key = 'ks-theme';
+          var stored = localStorage.getItem(key);
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          root.style.colorScheme = theme;
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A0A0B' : '#FAFAFC');
+        } catch (_e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-accent/25 selection:text-ink">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
