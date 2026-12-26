@@ -11,8 +11,8 @@ export const portfolioData: PortfolioData = {
     summary:
       'Computer Science graduate from IIIT-Delhi working across TypeScript/JavaScript, Node.js, React, Docker, Redis, and MongoDB. Engineered a multi-language container execution engine and shipped two freelance web platforms end-to-end.',
     email: 'kanishk18044@gmail.com',
-    resumePath: '/Kanishk_Singh_Resume.pdf',
-    resumeFileName: 'Kanishk_Singh_Resume.pdf',
+    resumePath: '/Kanishk_Singh_Resume_2026.pdf',
+    resumeFileName: 'Kanishk_Singh_Resume_2026.pdf',
     socialLinks: [
       {
         id: 'github',
@@ -43,12 +43,12 @@ export const portfolioData: PortfolioData = {
         external: false,
       },
     ],
-    // Strictly code-verified counts across the featured repositories
+    // Resume-aligned production scale & code-verified engineering metrics
     heroStats: [
+      { value: '2–3M', label: 'Monthly Lambda requests', detail: 'Playdex backend API' },
+      { value: '250k', label: 'Recorded transactions', detail: '900 wallets · 1,000 collections' },
       { value: '6', label: 'Sandboxed languages', detail: 'C, C++, Java, Python, JS, Bash' },
-      { value: '179', label: 'REST endpoints', detail: 'Playdex Express API' },
       { value: '137', label: 'Automated tests', detail: '123 Jest · 14 Node integration' },
-      { value: '3', label: 'Live deployments', detail: 'Hosted on Vercel' },
     ],
   },
 
@@ -134,9 +134,9 @@ export const portfolioData: PortfolioData = {
       problem:
         'Multi-server Discord communities needed a persistent, guild-isolated economy unifying chat commands, interactive games, trading, and analytics in one synchronized web dashboard.',
       highlights: [
-        'Architected a 3-package monorepo: an Express REST API (179 endpoints across 14 route modules, 23 Mongoose models), a Discord.js v14 bot (62 command files, 91 registered slash commands), and a lazy-loaded React 18 dashboard.',
-        'Implemented guild-scoped compound unique indexes ({ discordId, guildId }, { user, guildId }), Discord OAuth2 via Passport.js, 7-day JWTs, connect-mongo sessions, RBAC middleware, and transactional bet placement in MongoDB.',
-        'Added Redis (ioredis) caching with a batched PokéAPI cache warmer (concurrency 30, exponential backoff), HTTP polling sync between bot/dashboard, 17 ECharts views, Howler.js audio, and 123 Jest tests across 27 active files.',
+        'Architected a 3-package multi-tenant monorepo supporting 900 wallets and 1,000 user collections — uniting an Express REST API (179 endpoints, 23 Mongoose models), a Discord.js v14 bot (91 registered slash commands), and a lazy-loaded React 18 dashboard.',
+        'Implemented guild-scoped isolation ({ discordId, guildId }, { user, guildId } unique indexes), Discord OAuth2 via Passport.js, 7-day JWTs, connect-mongo sessions, RBAC middleware, and transactional prediction betting across 250k recorded MongoDB transactions.',
+        'Scaled the backend via serverless-http on AWS Lambda (2–3M monthly requests) with Redis (ioredis) caching, a batched PokéAPI cache warmer (concurrency 30, exponential backoff), HTTP polling sync, 17 ECharts views, and 123 Jest tests across 27 active files.',
       ],
       stack: [
         'React 18',
@@ -144,10 +144,10 @@ export const portfolioData: PortfolioData = {
         'Express',
         'MongoDB',
         'Redis',
+        'AWS Lambda',
         'Discord.js',
         'Zustand',
         'React Query',
-        'ECharts',
         'Passport.js',
       ],
       repoUrl: 'https://github.com/kanishkIIITD/Discord-Gambling-Bot',
@@ -159,7 +159,7 @@ export const portfolioData: PortfolioData = {
           id: 'playdex-architecture',
           label: 'System Architecture',
           caption:
-            'Actual verified runtime topology across React dashboard, Express API (serverless-http ready), Discord.js v14 bot, MongoDB, and Redis cache.',
+            'Actual verified runtime topology across React dashboard, Express API (AWS Lambda via serverless-http), Discord.js v14 bot, MongoDB, and Redis cache.',
         },
         {
           id: 'playdex-schema',
@@ -169,12 +169,12 @@ export const portfolioData: PortfolioData = {
         },
       ],
       metrics: [
-        { label: 'REST endpoints', value: '179 routes' },
-        { label: 'Slash commands', value: '91 registered' },
-        { label: 'Mongoose models', value: '23 schemas' },
+        { label: 'Lambda traffic', value: '2–3M req / mo' },
+        { label: 'Economy ledger', value: '250k transactions' },
+        { label: 'Wallets / collections', value: '900 / 1,000' },
         { label: 'Jest test suite', value: '123 tests (27 files)' },
-        { label: 'Chart components', value: '17 ECharts views' },
-        { label: 'State stores', value: '4 Zustand stores' },
+        { label: 'API & schemas', value: '179 routes · 23 models' },
+        { label: 'Bot commands', value: '91 slash commands' },
       ],
       architectureSections: [
         {
@@ -203,10 +203,10 @@ export const portfolioData: PortfolioData = {
         },
       ],
       tradeoffs: [
-        'Uses HTTP polling rather than WebSockets; discord-bot/index.js retains an explicit TODO for future WebSocket balance updates.',
-        'Redis is used solely for read caching (no Bull queue or Redis rate limiter exists in the repository). serverless-http wraps the Express app for Lambda compatibility, though no serverless.yml infra file is checked in.',
-        'Only bet placement (POST /api/bets/:betId/place) wraps mutations in a multi-document MongoDB transaction; casino game routes use read-modify-write wallet updates.',
-        'Legacy growth left large route/entry files (userRoutes.js, discord-bot/index.js) and selective JWT middleware coverage; refactoring into domain modules with uniform auth middleware is the highest-leverage next step.',
+        'Uses HTTP polling rather than WebSockets for bot-to-dashboard state sync (20s bot poll, 60s React Query refetch), keeping runtime communication stateless and serverless-friendly at the cost of sub-second push.',
+        'Redis (ioredis) is dedicated to read caching and batched warming for external APIs. Prediction bet placement (POST /api/bets/:betId/place) uses multi-document MongoDB transactions, while casino game routes currently use read-modify-write wallet updates.',
+        'Next-phase hardening roadmap: modularize legacy route/entry files (userRoutes.js, discord-bot/index.js) into domain routers and standardize auth middleware uniformly across all mutating endpoints.',
+        'Infrastructure roadmap: codify the AWS Lambda deployment configuration as infrastructure-as-code alongside automated CI checks.',
       ],
     },
     {
@@ -279,73 +279,8 @@ export const portfolioData: PortfolioData = {
     },
   ],
 
-  // Clearly separated optional side experiment — easy to remove later by emptying this array
-  sideExperiments: [
-    {
-      id: 'miscrits-vision-automation',
-      index: 'EX-01',
-      title: 'Background Window Vision & EV-Driven Automation',
-      subtitle: 'Win32 PrintWindow/PostMessage engine, OpenCV + Tesseract 5 OCR & Gaussian KO-risk math',
-      category: 'Side Experiment · Python Desktop',
-      timeframe: '2026',
-      problem:
-        'Explored non-invasive desktop automation using only occluded window screenshots, computer vision, OCR, and statistical decision-making — with zero memory reading or packet injection.',
-      highlights: [
-        'Built ~4,233 LOC across 7 typed Python modules using Win32 APIs (Per-Monitor DPI v2, PrintWindow occlusion-safe capture with GDI cleanup, PostMessage background clicks) and atomic JSON config writes.',
-        'Combined OpenCV sub-crop & color-checked template matching, multi-pass Tesseract 5 LSTM OCR with fuzzy matching, and dual HSV bar + OCR cross-checked health reading.',
-        'Modeled empirical damage history with a Gaussian KO-probability estimator (math.erfc) comparing immediate capture EV against expected next-turn value.',
-      ],
-      stack: ['Python 3.11', 'OpenCV', 'Tesseract OCR', 'NumPy', 'pywin32', 'Tkinter'],
-      repoUrl: 'https://github.com/kanishkIIITD/Miscrits-auto-farm-and-train-bot',
-      previewDiagram: 'miscrits-pipeline',
-      diagrams: [
-        {
-          id: 'miscrits-pipeline',
-          label: 'Vision & Decision Pipeline',
-          caption:
-            'Threaded capture → multi-stage CV/OCR analysis → EV/KO-risk decision logic → background Win32 input with queue-bridged Tkinter diagnostics.',
-        },
-      ],
-      metrics: [
-        { label: 'Codebase', value: '4,233 Python LOC' },
-        { label: 'Modules', value: '7 focused files' },
-        { label: 'Capture mode', value: 'PrintWindow (BG)' },
-        { label: 'Decision model', value: 'Gaussian erfc EV' },
-        { label: 'Config safety', value: 'Atomic os.replace' },
-        { label: 'Platform', value: 'Windows only' },
-      ],
-      architectureSections: [
-        {
-          heading: 'Win32 Systems & Background Input',
-          points: [
-            'Enables Per-Monitor DPI Awareness v2 before GUI initialization so client-relative coordinates remain stable across window moves and scaling factors.',
-            'Captures occluded windows via PrintWindow (PW_CLIENTONLY | PW_RENDERFULLCONTENT) with blank-frame rejection and strict GDI handle cleanup in finally blocks, sending non-focus-stealing clicks via PostMessage.',
-          ],
-        },
-        {
-          heading: 'Computer Vision, OCR & Probability Engine',
-          points: [
-            'Uses occlusion-resistant template sub-crops alongside BGR mean-absolute-difference color checks to eliminate false positives on dimmed/glowing states.',
-            'Runs 3-pass Tesseract 5 LSTM OCR (upscaled grayscale, Otsu binarization, fallback scale) paired with SequenceMatcher fuzzy matching and HSV+OCR health cross-checking.',
-            'Tracks empirical hit damage and (HP%, catch%) pairs to compute Gaussian KO probability via math.erfc, choosing between weakening and immediate action on expected value.',
-          ],
-        },
-        {
-          heading: 'State Machine & Calibration UX',
-          points: [
-            'Single daemon worker thread communicates with a 4-tab dark Tkinter/ttk control panel through a thread-safe queue.Queue, supporting dry-run mode, global F7/F8 hotkeys, and fullscreen dimmed region-picker overlays.',
-          ],
-        },
-      ],
-      tradeoffs: [
-        'Windows-only desktop utility built around a specific game client (Miscrits); the repository includes an explicit Terms of Service disclaimer noting it is shared strictly for educational/automation reference.',
-        'Lacks automated unit tests for pure math/OCR helpers, reads template PNGs from disk per poll tick instead of caching in memory, and has no demo screenshots or video in the repo.',
-        'Included here purely as a technical systems experiment to decide whether to keep alongside the core web/backend projects.',
-      ],
-      note: 'Screen-based CV/OCR automation study for Windows (no memory reading or packet tampering). Repository includes a ToS disclaimer; kept here as an optional side experiment.',
-      isSideExperiment: true,
-    },
-  ],
+  // Intentionally empty — side experiments removed to keep focus on core SWE work
+  sideExperiments: [],
 
   experience: [
     {
@@ -355,13 +290,23 @@ export const portfolioData: PortfolioData = {
       engagement: 'Freelance',
       dateRange: 'May 2025 – Oct 2025',
       summary:
-        'Owned architecture and delivery across a 3-service Discord bot, Express REST API, and React web platform supporting multi-server virtual economies.',
+        'Owned architecture and delivery across a 3-service Discord bot, Express REST API, and React web platform handling 2–3M monthly AWS Lambda requests.',
       bullets: [
-        'Built and integrated an Express API (179 endpoints, 23 Mongoose models), a Discord.js v14 bot (62 command files, 91 registered slash commands), and a lazy-loaded React 18 dashboard with Zustand 5 and TanStack React Query v5.',
-        'Designed guild-scoped multi-tenancy using compound unique MongoDB indexes ({ discordId, guildId }, { user, guildId }), Discord OAuth2 (Passport.js), 7-day JWTs, connect-mongo session storage, and RBAC middleware.',
-        'Implemented transactional bet placement (MongoDB sessions), Redis (ioredis) caching with a batched cache warmer (concurrency 30, exponential backoff), HTTP polling sync, 17 ECharts views, and 123 Jest tests across 27 active files.',
+        'Architected a 3-package multi-tenant monorepo supporting 900 wallets and 1,000 user collections — integrating an Express API (179 endpoints, 23 Mongoose models), a Discord.js v14 bot (91 registered slash commands), and a lazy-loaded React 18 dashboard with Zustand 5 and TanStack React Query v5.',
+        'Designed guild-scoped isolation using compound unique MongoDB indexes ({ discordId, guildId }, { user, guildId }), Discord OAuth2 (Passport.js), 7-day JWTs, connect-mongo session storage, and RBAC middleware.',
+        'Engineered 5 casino games, PvP duels, transactional prediction betting, and item/card trading backed by 250k recorded MongoDB transactions.',
+        'Scaled the backend via serverless-http on AWS Lambda (2–3M monthly requests) with Redis caching, HTTP polling sync, 17 ECharts views, and 123 Jest tests across 27 active files.',
       ],
-      stack: ['MERN', 'Discord.js', 'Redis', 'Zustand', 'React Query', 'ECharts', 'Passport.js', 'Jest'],
+      stack: [
+        'MERN',
+        'AWS Lambda',
+        'Discord.js',
+        'Redis',
+        'Zustand',
+        'React Query',
+        'Passport.js',
+        'Jest',
+      ],
       liveUrl: 'https://playdex-bot.vercel.app/',
       repoUrl: 'https://github.com/kanishkIIITD/Discord-Gambling-Bot',
     },
@@ -446,7 +391,7 @@ export const portfolioData: PortfolioData = {
         'Postman',
         'Vercel',
         'Render',
-        'Netlify',
+        'AWS Lambda',
       ],
     },
   ],

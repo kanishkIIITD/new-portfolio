@@ -1,4 +1,4 @@
-import { ArrowDownRight, Download } from 'lucide-react';
+import { ArrowDownRight, FileText } from 'lucide-react';
 import type { Profile } from '../types/portfolio';
 import { scrollToSection } from '../utils/scroll';
 import { SocialIcon } from './icons/SocialIcons';
@@ -45,11 +45,12 @@ export function Hero({ profile }: HeroProps) {
 
             <a
               href={profile.resumePath}
-              download={profile.resumeFileName}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-md border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink shadow-card transition-colors hover:border-accent/60 hover:bg-surface-hover"
             >
-              <Download className="h-4 w-4 text-muted" aria-hidden="true" />
-              <span>Download Resume</span>
+              <FileText className="h-4 w-4 text-muted" aria-hidden="true" />
+              <span>View Resume</span>
             </a>
           </div>
 

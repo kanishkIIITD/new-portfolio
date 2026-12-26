@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Download, Menu, Moon, Sun, X } from 'lucide-react';
+import { FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import type { Profile } from '../types/portfolio';
 import { scrollToSection, scrollToTop } from '../utils/scroll';
@@ -163,10 +163,11 @@ export function Header({ profile }: HeaderProps) {
 
           <a
             href={profile.resumePath}
-            download={profile.resumeFileName}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-ink shadow-card transition-colors hover:border-accent/60 hover:bg-surface-hover"
           >
-            <Download className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            <FileText className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             <span>Resume</span>
           </a>
 
@@ -273,12 +274,13 @@ export function Header({ profile }: HeaderProps) {
             })}
             <a
               href={profile.resumePath}
-              download={profile.resumeFileName}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/60"
             >
-              <Download className="h-4 w-4 text-accent" aria-hidden="true" />
-              <span>Download Resume</span>
+              <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
+              <span>View Resume</span>
             </a>
           </nav>
         </div>

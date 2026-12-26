@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, Copy, Download, Mail } from 'lucide-react';
+import { Check, Copy, FileText, Mail } from 'lucide-react';
 import type { Profile } from '../types/portfolio';
 import { SocialIcon } from './icons/SocialIcons';
 
@@ -105,11 +105,12 @@ export function ContactFooter({ profile }: ContactFooterProps) {
 
                 <a
                   href={profile.resumePath}
-                  download={profile.resumeFileName}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-md border border-line bg-canvas px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent/60 hover:bg-surface-hover"
                 >
-                  <Download className="h-4 w-4 text-muted" aria-hidden="true" />
-                  <span>Resume PDF</span>
+                  <FileText className="h-4 w-4 text-muted" aria-hidden="true" />
+                  <span>View Resume</span>
                 </a>
               </div>
             </div>
